@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEW - Bismillah Engineering Works</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="logo-icon">⚙</span>
+        <div>
+            <h1><span>B</span>EW</h1>
+            <p>BISMILLAH ENGINEERING WORKS</p>
+            <small>BUILT FOR EVERY LOAD</small>
+        </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav id="navMenu">
+        <a href="#home" class="active">HOME</a>
+        <a href="#products">PRODUCTS</a>
+        <a href="#about">ABOUT US</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#contact">CONTACT US</a>
+        <a href="#contact" class="quote-btn">▤ GET A QUOTE</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h2>BISMILLAH</h2>
+        <h1>ENGINEERING WORKS</h1>
+
+        <p>QUALITY TRACTOR TROLLEYS</p>
+        <h3>BUILT FOR <span>EVERY LOAD</span></h3>
+
+        <div class="features">
+            <div>🛡️ <span>STRONG<br>BUILT</span></div>
+            <div>✔️ <span>RELIABLE<br>PERFORMANCE</span></div>
+            <div>⚙️ <span>DURABLE &<br>EFFICIENT</span></div>
+        </div>
+
+        <div class="hero-buttons">
+            <a href="#products" class="btn yellow">VIEW PRODUCTS ❯</a>
+            <a href="#contact" class="btn outline">☎ CONTACT US</a>
+        </div>
+    </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="about">
+    <div class="highlight">
+        <span>🚜</span>
+        <div>
+            <h3>TRACTOR TROLLEYS</h3>
+            <p>High quality trolleys for all your transport needs.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <span>🔗</span>
+        <div>
+            <h3>HEAVY DUTY BUILT</h3>
+            <p>Strong body, long life and high load capacity.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <span>🔧</span>
+        <div>
+            <h3>CUSTOM FABRICATION</h3>
+            <p>According to your requirements.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <span>🏅</span>
+        <div>
+            <h3>QUALITY ASSURED</h3>
+            <p>Best materials. Best workmanship.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+
+    <div class="section-heading">
+        <p>⚒ OUR PRODUCTS 🚜</p>
+        <h2>BUILT STRONG. BUILT TO LAST.</h2>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="image/image/trolly.jpg" alt="Single Axle Trolley">
+            <div class="product-info">
+                <h3>SINGLE AXLE TROLLEY</h3>
+                <p>Strong and reliable trolley for agricultural transport.</p>
+                <button onclick="viewProduct('Single Axle Trolley')">VIEW DETAILS ➜</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="image/image/plough.jpg" alt="Plough">
+            <div class="product-info">
+                <h3>PLOUGH</h3>
+                <p>Quality agricultural plough for effective soil preparation.</p>
+                <button onclick="viewProduct('Plough')">VIEW DETAILS ➜</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="image/image/cultivator.jpg" alt="Cultivator">
+            <div class="product-info">
+                <h3>CULTIVATOR</h3>
+                <p>Durable cultivator for efficient farming operations.</p>
+                <button onclick="viewProduct('Cultivator')">VIEW DETAILS ➜</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="image/image/rotavator.jpg" alt="Rotavator">
+            <div class="product-info">
+                <h3>ROTAVATOR</h3>
+                <p>Heavy duty rotavator for smooth soil preparation.</p>
+                <button onclick="viewProduct('Rotavator')">VIEW DETAILS ➜</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="image/image/iron-wheels.jpg" alt="Iron Wheels">
+            <div class="product-info">
+                <h3>IRON WHEELS</h3>
+                <p>Strong iron wheels designed for agricultural use.</p>
+                <button onclick="viewProduct('Iron Wheels')">VIEW DETAILS ➜</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- STATISTICS -->
+<section class="stats" id="gallery">
+    <div class="stat">
+        <span>🏆</span>
+        <div><h2>20+</h2><p>YEARS OF<br>EXPERIENCE</p></div>
+    </div>
+
+    <div class="stat">
+        <span>⚙️</span>
+        <div><h2>10000+</h2><p>TROLLEYS<br>DELIVERED</p></div>
+    </div>
+
+    <div class="stat">
+        <span>👥</span>
+        <div><h2>50000+</h2><p>HAPPY<br>CUSTOMERS</p></div>
+    </div>
+
+    <div class="stat">
+        <span>📍</span>
+        <div><h3>ALL OVER</h3><h2>INDIA</h2><p>SERVICE</p></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact">
+    <div class="contact-grid">
+        <div>
+            <span>☎</span>
+            <p>CALL US<br><strong>+91 63038 88281</strong></p>
+        </div>
+
+        <div>
+            <span>🟢</span>
+            <p>WHATSAPP<br><strong>+91 63038 88281</strong></p>
+        </div>
+
+        <div>
+            <span>✉</span>
+            <p>EMAIL US<br><strong>shaikshareef8281@gmail.com</strong></p>
+        </div>
+
+        <div>
+            <span>📍</span>
+            <p>LOCATION<br><strong>India</strong></p>
+        </div>
+    </div>
+
+    <p class="copyright">
+        © 2026 Bismillah Engineering Works (BEW). All Rights Reserved.
+    </p>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a class="whatsapp" href="https://wa.me/916303888281" target="_blank">
+    🟢 Chat on WhatsApp
+</a>
+
+<script src="script.js"></script>
+     
+     </body>
+</html>

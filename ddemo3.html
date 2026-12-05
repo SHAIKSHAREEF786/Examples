@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEW - Product Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #080808;
+    padding: 20px 7%;
+    border-bottom: 2px solid #f5c400;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #f5c400;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: #1c1c1c;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.product img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+}
+
+.details h2 {
+    color: #f5c400;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.details p {
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.details h3 {
+    margin: 20px 0 12px;
+}
+
+.option {
+    display: block;
+    padding: 15px;
+    border: 1px solid #666;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.option:has(input:checked) {
+    border: 2px solid #f5c400;
+    background: #302900;
+}
+
+.option input {
+    accent-color: #f5c400;
+    margin-right: 10px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 15px 0 25px;
+}
+
+.quantity button {
+    padding: 9px 17px;
+    font-size: 20px;
+    cursor: pointer;
+    background: #f5c400;
+    border: none;
+    border-radius: 5px;
+}
+
+#qty {
+    font-size: 20px;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 15px;
+    background: #f5c400;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #d6a900;
+}
+
+.cart {
+    margin-top: 35px;
+    padding: 25px;
+    background: #1c1c1c;
+    border-radius: 12px;
+}
+
+.cart h2 {
+    color: #f5c400;
+    margin-bottom: 15px;
+}
+
+.cart-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #555;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media(max-width:700px) {
+    .product {
+        grid-template-columns: 1fr;
+    }
+
+    .product img {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BEW</h1>
+    <a href="index.html">← BACK TO HOME</a>
+</header>
+
+<div class="container">
+
+    <div class="product">
+
+        <div>
+            <img src="image/image/single-axle.jpg"
+                 alt="Single Axle Trolley"
+                 onerror="this.alt='Product image not found'">
+        </div>
+
+        <div class="details">
+
+            <h2>Single Axle Trolley</h2>
+
+            <p>
+                Strong and reliable agricultural trolley.
+                Designed for farming and transportation needs.
+            </p>
+
+            <h3>Select Customization</h3>
+
+            <label class="option">
+                <input type="radio" name="type"
+                       value="Normal" checked>
+                <strong>Normal</strong>
+                <p>Standard body construction.</p>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="type"
+                       value="Heavy">
+                <strong>Heavy</strong>
+                <p>Reinforced heavy-duty construction.</p>
+            </label>
+
+            <h3>Select Quantity</h3>
+
+            <div class="quantity">
+                <button onclick="changeQty(-1)">−</button>
+                <span id="qty">2</span>
+                <button onclick="changeQty(1)">+</button>
+            </div>
+
+            <button class="add-btn" onclick="addToCart()">
+                ADD TO CART
+            </button>
+
+        </div>
+    </div>
+
+    <div class="cart" id="cart">
+        <h2>🛒 YOUR CART (<span id="cartCount">0</span>)</h2>
+        <div id="cartItems">Your cart is empty.</div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Bismillah Engineering Works. All Rights Reserved.
+</footer>
+
+<script>
+
+let quantity = 2;
+let cart = JSON.parse(localStorage.getItem("bewCart")) || [];
+
+function changeQty(value) {
+    quantity += value;
+
+    if (quantity < 1) {
+        quantity = 1;
+    }
+
+    document.getElementById("qty").innerText = quantity;
+}
+
+function addToCart() {
+
+    const selectedType =
+        document.querySelector('input[name="type"]:checked').value;
+
+    const existing = cart.find(item =>
+        item.name === "Single Axle Trolley" &&
+        item.type === selectedType
+    );
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({
+            name: "Single Axle Trolley",
+            type: selectedType,
+            quantity: quantity
+        });
+    }
+
+    localStorage.setItem("bewCart", JSON.stringify(cart));
+
+    renderCart();
+
+    alert("Product successfully added to cart!");
+}
+
+function renderCart() {
+
+    const cartItems = document.getElementById("cartItems");
+
+    let total = 0;
+
+    document.getElementById("cartCount").innerText =
+        cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "Your cart is empty.";
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    cart.forEach(item => {
+
+        total += item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.textContent =
+            item.name + " | " + item.type +
+            " | Quantity: " + item.quantity;
+
+        cartItems.appendChild(div);
+    });
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>
